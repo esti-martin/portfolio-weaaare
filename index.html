@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estibaliz Martin - Diseñadora UX/UI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+    <header>
+        <h1 id="inicio">
+        Portfolio Estibaliz Martin
+        </h1>
+        <nav>
+            <ul class="menu-principal">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#sobre-mi">Sobre mi</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main id="contenido-principal" tabindex="-1"> <!--para que el navegador pueda mover el foco del teclado hasta él cuando el usuario pulsa el enlace de salto, sin convertirlo en un elemento más de la navegación normal con la tecla -->
+        <section id="sobre-mi">
+            <h2>Sobre mi</h2>
+            <p>¡Hola! Soy Esti, gracias por pasarte por aquí 😊​</p>
+            <p>Soy <span class="resaltado">diseñadora UX</span> y pongo a las personas en el centro de cada proyecto. Me enfoco en comprender sus necesidades y procuro que la <span class="resaltado">accesibilidad</span>  forme parte del proceso de diseño desde el principio, para crear productos digitales claros, útiles e inclusivos para todas las personas.</p>
+            <p>Mi trayectoria profesional en diseño digital me ha permitido desarrollar una visión holística de los productos digitales, combinando las necesidades de las personas con los objetivos de negocio y las posibilidades técnicas. Antes de especializarme en UX, trabajé durante 8 años en diseño gráfico, marketing digital y diseño web, una experiencia que hoy me aporta una perspectiva amplia a la hora de abordar un proyecto.</p>
+            <p>Me considero una diseñadora curiosa, comprometida y versátil, con especial interés por crear experiencias que funcionen para personas diversas y que sean accesibles desde el principio.</p>
+            <p>Si buscas a alguien que combine una mirada centrada en las personas con conocimientos de diseño, negocio y tecnología, me encantará que hablemos. 😊</p>
+        </section>
+        <section id="proyectos">
+            <h2>Proyectos en los que he participado</h2>
+            <section class="grupo-proyectos">
+                <article class="proyecto">
+                <h3>Plataforma educativa</h3>
+                    <p class="subtitle">2025 - Actualidad</p>
+                    <p>En este proyecto en el departamento de educación de una administración pública diseño soluciones intuitivas y accesibles para usuarios diversos dentro de roles como el alumnado, familias, profesorado, equipo directivo...</p>
+                <h4>Tareas realizadas</h4>
+                    <ul>
+                        <li>Desarrollo y mantenimiento de un sistema de diseño escalable</li>
+                        <li>Definición de flujos y arquitecturas de usuario para nuevas funcionalidades</li>
+                        <li>Diseño de pantallas y prototipos interactivos adaptados a requerimientos</li>
+                        <li>Colaboración con equipos multidisciplinares para iterar y validar soluciones</li>
+                        <li>Contribución a la mejora de la experiencia y accesibilidad de la plataforma</li>
+                    </ul>
+                </article>
+
+                <article class="proyecto">
+                    <h3>Plataforma para recursos humanos</h3>
+                        <p class="subtitle">2024 - 2025</p>
+                        <p>Durante mi participación en esta startup colaboré con el equipo de marketing, desarrollo y el CEO para el rediseño de su imagen de marca y página web. Además, diseñé flujos de trabajo de la plataforma. </p>
+                    <h4>Tareas realizadas</h4>
+                        <ul>
+                            <li>Diseño de identidad corporativa y voz de marca</li>
+                            <li>Investigación de usuarios y competencia</li>
+                            <li>Rediseño completo de la web y testeo</li>
+                            <li>Sistema de diseño para la web y RRSS</li>
+                        </ul>
+                </article>
+
+                <article class="proyecto">
+                    <h3>Rediseño de página web</h3>
+                        <p class="subtitle">2023 - 2024</p>
+                        <p>Mediante pruebas de usuario con la técnica de test A/B realicé el rediseño de varios componentes y flujos de un comercio online</p>
+                    <h4>Tareas realizadas</h4>
+                        <ul>
+                            <li>Selección de KPIs</li>
+                            <li>Pruebas con usuario</li>
+                            <li>Rediseño de componentes y flujos</li>
+                        </ul>
+                </article>
+            </section>
+            
+        </section>
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <form action="#" class="formulario-contacto">
+                <p class="subtitle">Los campos marcados con un astérisco (<span class="obligatorio" aria-hidden="true">*</span>) son obligatorios.</p>
+                <fieldset>
+                    <legend>Información personal</legend>
+                    <div class="campo-formulario">
+                        <label for="nombre">
+                            Nombre <span class="obligatorio" aria-hidden="true">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="nombre" 
+                            name="nombre" 
+                            autocomplete="name" 
+                            required 
+                            aria-required="true"
+                        />
+                        <p class="mensaje-error"> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>Por favor, rellena el campo</p>
+                    </div>
+                    <div class="campo-formulario">
+                        <label for="apellido">
+                            Apellido <span class="obligatorio" aria-hidden="true">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="apellido" 
+                            name="apellido" 
+                            autocomplete="family-name" 
+                            required 
+                            aria-required="true"
+                        />
+                        <p class="mensaje-error"> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>Por favor, rellena el campo</p>
+                    </div>
+                    <div class="campo-formulario">
+                        <label for="email">
+                            Correo electrónico <span class="obligatorio" aria-hidden="true">*</span>
+                        </label>
+                        <p id="texto-ayuda" class="texto-ayuda">
+                            Ejemplo: usuario@dominio.com. Se usará para contestar a la consulta.
+                        </p>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            autocomplete="email" 
+                            required 
+                            aria-required="true"
+                            aria-describedby="texto-ayuda"
+                        />
+                        <p class="mensaje-error"> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>Por favor, introduce un correo válido. Por ejemplo, usuario@dominio.com</p>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Tu mensaje</legend>
+                    <div class="campo-formulario">
+                        <label for="mensaje">
+                            Mensaje o consulta <span class="obligatorio" aria-hidden="true">*</span>
+                        </label>
+                        <p id="mensaje-ayuda" class="texto-ayuda">
+                            Describe el motivo de la solicitud (máximo 500 caracteres.)
+                        </p>
+                        <textarea 
+                            id="mensaje"
+                            name="mensaje"
+                            rows="5"
+                            cols="40"
+                            required
+                            aria-required="true"
+                            aria-describedby="mensaje-ayuda"
+                        ></textarea>
+                        <p class="mensaje-error"> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>Por favor, rellena el campo</p>
+                    </div>
+                </fieldset>
+                <button type="submit" class="principal">Enviar formulario</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Estibaliz Martin</p>
+    </footer>
+
+</body>
+</html>
