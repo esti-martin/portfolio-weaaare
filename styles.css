@@ -53,12 +53,12 @@ header {
 }
 
 main {
-    max-width: 900px;
+    max-width: min(900px, calc(100% - 4rem)); /* 900px máx, o 100% menos 2rem por cada lado */
+    margin-block: 1rem;
     margin-inline: auto;
     display: flex;
     flex-direction: column;
     gap: 2rem;
-    margin: 1rem;
 
     h2 {
         margin-bottom: 1rem;
