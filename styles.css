@@ -67,6 +67,18 @@ main {
     .resaltado {
     font-weight: bold;
     }
+
+    .descripcion-img{
+        display: flex;
+        align-items: flex-start;
+        gap: 1.5rem;
+
+        img {
+            flex-shrink: 0;
+            border-radius: 1rem;
+            max-width: 300px;
+        }
+    }
     
     #proyectos {        
         h2{
@@ -183,6 +195,17 @@ footer {
     text-align: center;
 }
 
+@media (max-width: 600px) {
+    main .descripcion-img{
+        flex-direction: column-reverse;
+
+        img {
+            max-width: 100%;
+            width: 100%;
+            height: auto;
+        }
+    }
+}
 
 
 
