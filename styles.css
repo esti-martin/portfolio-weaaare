@@ -106,33 +106,50 @@ header {
     }
 }
 
+/* Switch con tamaño de botón: la pieza deslizante se coloca bajo la opción activa */
 .selector-tema {
+    position: relative;
     display: flex;
     flex-shrink: 0;
-    gap: 0.25rem;
-    padding: 0.25rem;
+    width: 4.5rem;
+    height: 2.5rem;
     border: 2px solid var(--texto);
     border-radius: 4rem;
+    background-color: var(--superficie);
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: calc(50% - 2px);
+        height: calc(100% - 4px);
+        border-radius: 4rem;
+        background-color: var(--boton-fondo);
+        transition: transform 0.3s ease;
+    }
+
+    &:has(input[value="oscuro"]:checked)::before {
+        transform: translateX(100%);
+    }
+
+    &:has(input:focus-visible) {
+        outline: 3px solid var(--enlace);
+        outline-offset: 3px;
+    }
 
     .opcion-tema {
         position: relative;
+        z-index: 1;
+        flex: 1;
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 2.25rem;
-        height: 2.25rem;
-        border-radius: 50%;
         cursor: pointer;
         color: var(--texto);
 
         &:has(input:checked) {
-            background-color: var(--boton-fondo);
             color: var(--boton-texto);
-        }
-
-        &:has(input:focus-visible) {
-            outline: 3px solid var(--enlace);
-            outline-offset: 2px;
         }
 
         svg {
@@ -144,6 +161,12 @@ header {
             stroke-linecap: round;
             stroke-linejoin: round;
         }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .selector-tema::before {
+        transition: none;
     }
 }
 
