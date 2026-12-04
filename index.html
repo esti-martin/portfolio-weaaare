@@ -6,6 +6,9 @@
     <title>Estibaliz Martin - Diseñadora UX/UI</title>
     <link rel="stylesheet" href="styles.css">
     <script>
+        /* Marca que hay JavaScript disponible (el menú móvil solo se oculta en ese caso) */
+        document.documentElement.classList.add('js');
+
         /* Aplica el tema guardado antes de pintar la página para evitar parpadeos */
         try {
             var temaGuardado = localStorage.getItem('tema');
@@ -21,7 +24,13 @@
         <h1 id="inicio">
         Portfolio Estibaliz Martin
         </h1>
-        <div class="barra-navegacion">
+        <button type="button" class="boton-menu" aria-expanded="false" aria-controls="menu-principal">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M3 6h18M3 12h18M3 18h18"/>
+            </svg>
+            <span>Menú</span>
+        </button>
+        <div class="barra-navegacion" id="menu-principal">
             <nav>
                 <ul class="menu-principal">
                     <li><a href="#inicio">Inicio</a></li>
@@ -242,6 +251,38 @@
 
             oscuroSistema.addEventListener('change', marcarOpcion);
             marcarOpcion();
+        })();
+
+        /* Menú móvil: abre y cierra el menú desplegable */
+        (function () {
+            var boton = document.querySelector('.boton-menu');
+            var menu = document.getElementById('menu-principal');
+
+            function cerrarMenu(devolverFoco) {
+                menu.classList.remove('abierto');
+                boton.setAttribute('aria-expanded', 'false');
+                if (devolverFoco) {
+                    boton.focus();
+                }
+            }
+
+            boton.addEventListener('click', function () {
+                var abierto = menu.classList.toggle('abierto');
+                boton.setAttribute('aria-expanded', String(abierto));
+            });
+
+            document.addEventListener('keydown', function (evento) {
+                if (evento.key === 'Escape' && menu.classList.contains('abierto')) {
+                    cerrarMenu(true);
+                }
+            });
+
+            /* Al elegir una sección, el menú se cierra para no tapar el contenido */
+            menu.querySelectorAll('a').forEach(function (enlace) {
+                enlace.addEventListener('click', function () {
+                    cerrarMenu(false);
+                });
+            });
         })();
     </script>
 
