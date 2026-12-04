@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estibaliz Martin - Diseñadora UX/UI</title>
     <link rel="stylesheet" href="styles.css">
+    <script>
+        /* Aplica el tema guardado antes de pintar la página para evitar parpadeos */
+        try {
+            var temaGuardado = localStorage.getItem('tema');
+            if (temaGuardado === 'claro' || temaGuardado === 'oscuro') {
+                document.documentElement.dataset.theme = temaGuardado === 'oscuro' ? 'dark' : 'light';
+            }
+        } catch (e) { /* Si el almacenamiento no está disponible, se usa el tema del sistema */ }
+    </script>
 </head>
 <body>
     <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
@@ -20,6 +29,7 @@
                 <li><a href="#contacto">Contacto</a></li>
             </ul>
         </nav>
+        <button type="button" class="boton-tema" id="boton-tema">Activar modo oscuro</button>
     </header>
     
     <main id="contenido-principal" tabindex="-1"> <!--para que el navegador pueda mover el foco del teclado hasta él cuando el usuario pulsa el enlace de salto, sin convertirlo en un elemento más de la navegación normal con la tecla -->
@@ -183,6 +193,37 @@
     <footer>
         <p>© 2026 Estibaliz Martin</p>
     </footer>
+
+    <script>
+        /* Conmutador de tema: alterna entre claro y oscuro y recuerda la elección */
+        (function () {
+            var boton = document.getElementById('boton-tema');
+            var raiz = document.documentElement;
+            var oscuroSistema = window.matchMedia('(prefers-color-scheme: dark)');
+
+            function temaActual() {
+                if (raiz.dataset.theme) {
+                    return raiz.dataset.theme === 'dark' ? 'oscuro' : 'claro';
+                }
+                return oscuroSistema.matches ? 'oscuro' : 'claro';
+            }
+
+            function actualizarBoton() {
+                var esOscuro = temaActual() === 'oscuro';
+                boton.textContent = esOscuro ? 'Activar modo claro' : 'Activar modo oscuro';
+            }
+
+            boton.addEventListener('click', function () {
+                var nuevo = temaActual() === 'oscuro' ? 'claro' : 'oscuro';
+                raiz.dataset.theme = nuevo === 'oscuro' ? 'dark' : 'light';
+                try { localStorage.setItem('tema', nuevo); } catch (e) { /* Sin almacenamiento, el cambio dura solo esta visita */ }
+                actualizarBoton();
+            });
+
+            oscuroSistema.addEventListener('change', actualizarBoton);
+            actualizarBoton();
+        })();
+    </script>
 
 </body>
 </html>
