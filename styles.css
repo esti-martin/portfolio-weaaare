@@ -1,6 +1,44 @@
+/* Paleta de colores: modo claro por defecto, modo oscuro según la preferencia del sistema */
+:root {
+    --fondo: #ffffff;
+    --texto: #000000;
+    --superficie: #F0FAFA;
+    --enlace: #0066cc;
+    --enlace-hover: #014c96;
+    --error: rgb(185, 1, 1);
+    --pie-fondo: black;
+    --pie-texto: white;
+    --boton-fondo: #0066cc;
+    --boton-texto: white;
+    --boton-hover: #014c96;
+    color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --fondo: #121212;
+        --texto: #f0f0f0;
+        --superficie: #1e2b2b;
+        --enlace: #66b3ff;
+        --enlace-hover: #99ccff;
+        --error: #ff8a8a;
+        --pie-fondo: #000000;
+        --pie-texto: #f0f0f0;
+        --boton-fondo: #0066cc;
+        --boton-texto: #ffffff;
+        --boton-hover: #014c96;
+        color-scheme: dark;
+    }
+}
+
 * {
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     margin: 0;
+}
+
+body {
+    background-color: var(--fondo);
+    color: var(--texto);
 }
 
 .skip-link {
@@ -21,7 +59,7 @@
 }
 
 header {
-    background-color: #F0FAFA;
+    background-color: var(--superficie);
     margin: 0 0 2rem 0;
     padding: 2rem;
 
@@ -46,8 +84,8 @@ header {
 
         &:hover {
             font-weight: bold;
-            color: #0066cc;
-            border-bottom-color: #0066cc;
+            color: var(--enlace);
+            border-bottom-color: var(--enlace);
         }
     }
 }
@@ -90,7 +128,7 @@ main {
             flex-direction: column;
             gap: 30px;
             .proyecto {
-            background-color: #F0FAFA;
+            background-color: var(--superficie);
             padding: 1rem 2rem;
             border-radius: 1rem;
             p{
@@ -128,7 +166,7 @@ main {
         }
 
         .obligatorio {
-            color: rgb(185, 1, 1);
+            color: var(--error);
         }
 
         fieldset {
@@ -155,7 +193,7 @@ main {
 
                 .mensaje-error {
                     margin: 0;
-                    color: rgb(185, 1, 1);
+                    color: var(--error);
                     display: none;
                     align-items: center;
                     gap: 0.25rem;
@@ -165,7 +203,7 @@ main {
                 }
                 /* Estilo del borde del campo al salir con error */
                 input:user-invalid, textarea:user-invalid {
-                    border: 1px solid rgb(185, 1, 1);
+                    border: 1px solid var(--error);
                     outline: none;
                 }
 
@@ -177,15 +215,15 @@ main {
         }
         
         button {
-            background-color: #0066cc;
-            color: white;
+            background-color: var(--boton-fondo);
+            color: var(--boton-texto);
             font-weight: bold;
             border: none;
             border-radius: 4rem;
             padding: 0.5rem 1rem;
 
             &:hover {
-                background-color: #014c96;
+                background-color: var(--boton-hover);
             }
         }
 
@@ -196,8 +234,8 @@ main {
 }
 
 footer {
-    background-color: black;
-    color: white;
+    background-color: var(--pie-fondo);
+    color: var(--pie-texto);
     margin: 2rem 0 0 0;
     padding: 1rem;
     text-align: center;
