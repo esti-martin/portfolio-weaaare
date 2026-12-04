@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estibaliz Martin - Diseñadora UX/UI</title>
     <link rel="stylesheet" href="styles.css">
+    <script>
+        /* Aplica el tema guardado antes de pintar la página para evitar parpadeos */
+        try {
+            var temaGuardado = localStorage.getItem('tema');
+            if (temaGuardado === 'claro' || temaGuardado === 'oscuro') {
+                document.documentElement.dataset.theme = temaGuardado === 'oscuro' ? 'dark' : 'light';
+            }
+        } catch (e) { /* Si el almacenamiento no está disponible, se usa el tema del sistema */ }
+    </script>
 </head>
 <body>
     <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
@@ -12,14 +21,33 @@
         <h1 id="inicio">
         Portfolio Estibaliz Martin
         </h1>
-        <nav>
-            <ul class="menu-principal">
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#sobre-mi">Sobre mi</a></li>
-                <li><a href="#proyectos">Proyectos</a></li>
-                <li><a href="#contacto">Contacto</a></li>
-            </ul>
-        </nav>
+        <div class="barra-navegacion">
+            <nav>
+                <ul class="menu-principal">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#sobre-mi">Sobre mi</a></li>
+                    <li><a href="#proyectos">Proyectos</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="selector-tema" role="radiogroup" aria-label="Tema de color">
+                <label class="opcion-tema">
+                    <input type="radio" name="tema" value="claro" class="sr-only">
+                    <span class="sr-only">Modo claro</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+                    </svg>
+                </label>
+                <label class="opcion-tema">
+                    <input type="radio" name="tema" value="oscuro" class="sr-only">
+                    <span class="sr-only">Modo oscuro</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </label>
+            </div>
+        </div>
     </header>
     
     <main id="contenido-principal" tabindex="-1"> <!--para que el navegador pueda mover el foco del teclado hasta él cuando el usuario pulsa el enlace de salto, sin convertirlo en un elemento más de la navegación normal con la tecla -->
@@ -183,6 +211,39 @@
     <footer>
         <p>© 2026 Estibaliz Martin</p>
     </footer>
+
+    <script>
+        /* Selector de tema: marca la opción activa y recuerda la elección */
+        (function () {
+            var raiz = document.documentElement;
+            var opciones = document.querySelectorAll('input[name="tema"]');
+            var oscuroSistema = window.matchMedia('(prefers-color-scheme: dark)');
+
+            function temaActual() {
+                if (raiz.dataset.theme) {
+                    return raiz.dataset.theme === 'dark' ? 'oscuro' : 'claro';
+                }
+                return oscuroSistema.matches ? 'oscuro' : 'claro';
+            }
+
+            function marcarOpcion() {
+                var actual = temaActual();
+                opciones.forEach(function (opcion) {
+                    opcion.checked = opcion.value === actual;
+                });
+            }
+
+            opciones.forEach(function (opcion) {
+                opcion.addEventListener('change', function () {
+                    raiz.dataset.theme = opcion.value === 'oscuro' ? 'dark' : 'light';
+                    try { localStorage.setItem('tema', opcion.value); } catch (e) { /* Sin almacenamiento, el cambio dura solo esta visita */ }
+                });
+            });
+
+            oscuroSistema.addEventListener('change', marcarOpcion);
+            marcarOpcion();
+        })();
+    </script>
 
 </body>
 </html>
